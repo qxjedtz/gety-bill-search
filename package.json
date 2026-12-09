@@ -1,0 +1,73 @@
+{
+	"name": "hks-bill-search",
+	"version": "0.1.0",
+	"license": "MIT",
+	"description": "把微信 / 支付宝 / 银行流水导出的账单 CSV 索引成可全文搜索的交易记录。纯本地读取，不联网。",
+	"author": "黄克胜 <17671668883@163.com>",
+	"keywords": [
+		"gety",
+		"gety-connector",
+		"bill",
+		"csv",
+		"wechat",
+		"alipay",
+		"bank"
+	],
+	"homepage": "https://github.com/qxjedtz/gety-bill-search#readme",
+	"bugs": "https://github.com/qxjedtz/gety-bill-search/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/qxjedtz/gety-bill-search.git"
+	},
+	"files": [
+		"dist/main.js",
+		"dist/main.js.map",
+		"icon.png",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"prepublishOnly": "deno task sync:check"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"gety": {
+		"id": "hks-bill-search",
+		"name": "账单搜索",
+		"version": "0.1.0",
+		"min_gety_app_version": "0.7.0",
+		"capabilities": [
+			"data-source"
+		],
+		"entry": "dist/main.js",
+		"description": "把微信 / 支付宝 / 银行流水导出的账单 CSV 索引成可全文搜索的交易记录。纯本地读取，不联网。",
+		"author": {
+			"name": "黄克胜",
+			"email": "17671668883@163.com"
+		},
+		"icon": "icon.png",
+		"schedule": {
+			"strategy": "interval",
+			"interval_seconds": 3600
+		},
+		"permissions": {
+			"read": [
+				{
+					"config_field": "statements_dir"
+				}
+			]
+		},
+		"config": {
+			"fields": [
+				{
+					"id": "statements_dir",
+					"title": "账单文件夹",
+					"type": "directory",
+					"required": true,
+					"placeholder": "~/Downloads/账单导出",
+					"description": "存放微信 / 支付宝 / 银行流水导出 CSV 的文件夹，连接器只读其中的 .csv 文件（含子目录）。"
+				}
+			]
+		}
+	}
+}
